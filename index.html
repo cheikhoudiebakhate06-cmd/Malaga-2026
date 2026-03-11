@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌴 Málaga 2025 – Le Programme</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800;900&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #0ea5d4;
+    --sea: #0284a8;
+    --sun: #f59e0b;
+    --orange: #f97316;
+    --sand: #fef3c7;
+    --white: #ffffff;
+    --dark: #0c1a2e;
+    --coral: #fb7185;
+    --green: #10b981;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--sand);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0ea5d4 0%, #0369a1 40%, #f97316 100%);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Waves at bottom */
+  .hero-waves {
+    position: absolute;
+    bottom: -2px; left: 0; width: 100%;
+  }
+
+  /* Floating emojis background */
+  .floaters {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .floater {
+    position: absolute;
+    font-size: 40px;
+    opacity: 0.12;
+    animation: floatAround linear infinite;
+  }
+
+  @keyframes floatAround {
+    0% { transform: translateY(110vh) rotate(0deg); }
+    100% { transform: translateY(-10vh) rotate(360deg); }
+  }
+
+  .hero-badge {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 50px;
+    padding: 8px 24px;
+    font-size: 14px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeDown 0.7s 0.2s both;
+  }
+
+  .hero-title {
+    font-family: 'Pacifico', cursive;
+    font-size: clamp(56px, 12vw, 120px);
+    color: white;
+    line-height: 1;
+    text-shadow: 0 4px 30px rgba(0,0,0,0.3);
+    animation: fadeDown 0.7s 0.4s both;
+  }
+
+  .hero-title span { color: var(--sun); }
+
+  .hero-dates {
+    font-size: clamp(18px, 3vw, 26px);
+    font-weight: 800;
+    color: rgba(255,255,255,0.95);
+    margin-top: 16px;
+    letter-spacing: 1px;
+    animation: fadeDown 0.7s 0.6s both;
+  }
+
+  .hero-tagline {
+    margin-top: 12px;
+    font-size: 18px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 600;
+    animation: fadeDown 0.7s 0.8s both;
+  }
+
+  .hero-pills {
+    display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+    margin-top: 32px;
+    animation: fadeDown 0.7s 1s both;
+  }
+
+  .pill {
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    border-radius: 50px;
+    padding: 8px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .total-box {
+    margin-top: 40px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(16px);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 20px 40px;
+    animation: fadeDown 0.7s 1.2s both;
+    display: flex; gap: 40px; flex-wrap: wrap; justify-content: center;
+  }
+
+  .total-item { text-align: center; }
+  .total-label { font-size: 12px; font-weight: 800; color: rgba(255,255,255,0.7); letter-spacing: 2px; text-transform: uppercase; }
+  .total-price { font-family: 'Montserrat', sans-serif; font-size: 34px; font-weight: 900; color: var(--sun); }
+  .total-sub { font-size: 13px; color: rgba(255,255,255,0.7); font-weight: 600; }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- PROGRAM ---- */
+  .program {
+    padding: 80px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .program-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 42px;
+    text-align: center;
+    color: var(--sea);
+    margin-bottom: 16px;
+  }
+
+  .program-line {
+    display: flex; align-items: center; gap: 12px; max-width: 400px; margin: 0 auto 60px;
+  }
+
+  .program-line::before, .program-line::after {
+    content: ''; flex: 1; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+  }
+
+  .program-line span { font-size: 24px; }
+
+  /* ---- DAY CARD ---- */
+  .day-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+    transform: translateY(30px);
+    opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.22,1,0.36,1), opacity 0.6s;
+  }
+
+  .day-card.visible {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .day-card:hover {
+    box-shadow: 0 16px 60px rgba(0,0,0,0.15);
+    transform: translateY(-4px) !important;
+  }
+
+  .day-header {
+    display: flex; align-items: center; gap: 0;
+    position: relative;
+  }
+
+  .day-img {
+    width: 100%; height: 260px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .day-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.6) 100%);
+  }
+
+  .day-header-text {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 24px;
+  }
+
+  .day-date {
+    font-size: 12px; font-weight: 800;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 6px;
+  }
+
+  .day-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 28px; color: white;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  }
+
+  .day-emoji-tag {
+    position: absolute;
+    top: 16px; right: 16px;
+    font-size: 36px;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+  }
+
+  .day-body { padding: 28px; }
+
+  .activity-row {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.08);
+  }
+
+  .activity-row:last-child { border-bottom: none; }
+
+  .activity-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+    width: 52px; height: 52px;
+    background: var(--sand);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .activity-info { flex: 1; }
+
+  .activity-name {
+    font-size: 17px; font-weight: 800; color: var(--dark);
+    margin-bottom: 4px;
+  }
+
+  .activity-desc {
+    font-size: 14px; color: #64748b;
+    line-height: 1.5;
+  }
+
+  .activity-footer {
+    display: flex; align-items: center; gap: 12px; margin-top: 10px; flex-wrap: wrap;
+  }
+
+  .price-tag {
+    background: linear-gradient(135deg, var(--sun), var(--orange));
+    color: white;
+    font-weight: 900;
+    font-size: 15px;
+    padding: 4px 14px;
+    border-radius: 50px;
+  }
+
+  .btn-book {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--sky);
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 6px 16px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-book:hover { background: var(--sea); transform: scale(1.05); }
+
+  /* Karting special */
+  .karting-options {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-top: 12px;
+  }
+
+  .kart-option {
+    border: 2px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .kart-option.recommended {
+    border-color: var(--orange);
+    background: #fff7ed;
+  }
+
+  .kart-option-title {
+    font-weight: 900; font-size: 16px; margin-bottom: 6px;
+  }
+
+  .kart-option.recommended .kart-option-title { color: var(--orange); }
+
+  .kart-detail {
+    font-size: 13px; color: #64748b; line-height: 1.6;
+  }
+
+  .recommended-badge {
+    display: inline-block;
+    background: var(--orange); color: white;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 2px 8px; border-radius: 20px;
+    margin-bottom: 6px;
+  }
+
+  /* ---- SUMMARY ---- */
+  .summary-section {
+    background: linear-gradient(135deg, var(--dark) 0%, #1e3a5f 100%);
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  .summary-inner {
+    max-width: 700px; margin: 0 auto;
+  }
+
+  .summary-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 36px; color: var(--sun);
+    margin-bottom: 8px;
+  }
+
+  .summary-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px; margin-bottom: 40px;
+  }
+
+  .summary-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px; margin-bottom: 40px;
+  }
+
+  .summary-item {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 20px 12px;
+  }
+
+  .summary-emoji { font-size: 28px; }
+  .summary-name { font-size: 13px; font-weight: 700; color: white; margin: 8px 0 4px; }
+  .summary-price { font-size: 18px; font-weight: 900; color: var(--sun); }
+
+  .summary-total-cards {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+
+  .total-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 36px;
+    min-width: 200px;
+  }
+
+  .total-card-label {
+    font-size: 13px; font-weight: 800; color: #94a3b8;
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .total-card-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 48px; font-weight: 900;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .total-card-sub {
+    font-size: 13px; color: #94a3b8; margin-top: 6px;
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--dark);
+    text-align: center;
+    padding: 30px;
+    color: rgba(255,255,255,0.3);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  /* waves svg */
+  svg.wave { display: block; }
+
+  @media (max-width: 640px) {
+    .karting-options { grid-template-columns: 1fr; }
+    .total-box { padding: 16px 20px; gap: 20px; }
+    .day-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="floaters" id="floaters"></div>
+
+  <div class="hero-badge">🇪🇸 Espagne 2025</div>
+  <h1 class="hero-title">Málaga <span>🌴</span></h1>
+  <p class="hero-dates">28 juillet → 2 août 2025</p>
+  <p class="hero-tagline">Mer 🌊 · Sensations 💨 · Karting 🏁 · Fiesta 🎉</p>
+
+  <div class="hero-pills">
+    <div class="pill">🌄 Ronda & Setenil</div>
+    <div class="pill">💦 Parc Aquatique</div>
+    <div class="pill">⛵ Catamaran</div>
+    <div class="pill">🏎️ Karting 270cc</div>
+    <div class="pill">🍌 Banane Tractée</div>
+  </div>
+
+  <div class="total-box">
+    <div class="total-item">
+      <div class="total-label">Option Mini GP</div>
+      <div class="total-price">138,50€</div>
+      <div class="total-sub">par personne</div>
+    </div>
+    <div class="total-item">
+      <div class="total-label">Option Grand Prix</div>
+      <div class="total-price">153,50€</div>
+      <div class="total-sub">par personne</div>
+    </div>
+  </div>
+
+  <svg class="hero-waves" viewBox="0 0 1440 80" preserveAspectRatio="none">
+    <path fill="#fef3c7" d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"/>
+  </svg>
+</div>
+
+<!-- PROGRAM -->
+<div class="program">
+  <h2 class="program-title">Le Programme 🔥</h2>
+  <div class="program-line"><span>☀️</span></div>
+
+  <!-- DAY 1: Ronda -->
+  <div class="day-card" data-delay="0">
+    <div class="day-header" style="position:relative;">
+      <img class="day-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Ronda_-_El_Tajo_Gorge_and_Puente_Nuevo_bridge_%288185978703%29.jpg/1280px-Ronda_-_El_Tajo_Gorge_and_Puente_Nuevo_bridge_%288185978703%29.jpg" alt="Ronda" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900'"/>
+      <div class="day-img-overlay"></div>
+      <div class="day-emoji-tag">🌄</div>
+      <div class="day-header-text">
+        <div class="day-date">📆 Mardi 29 Juillet</div>
+        <div class="day-title">Ronda & Setenil de las Bodegas</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity-row">
+        <div class="activity-icon">🏞️</div>
+        <div class="activity-info">
+          <div class="activity-name">Excursion journée complète</div>
+          <div class="activity-desc">Découverte de Ronda, suspendue au-dessus des gorges du Tajo, et de Setenil de las Bodegas, le village construit sous les rochers. Option coucher de soleil disponible. Une journée inoubliable en Andalousie !</div>
+          <div class="activity-footer">
+            <span class="price-tag">💰 24 € / pers.</span>
+            <a class="btn-book" href="https://www.getyourguide.com/malaga-l402/malaga-ronda-setenil-de-las-bodegas-coucher-de-soleil-optionnel-t583609/" target="_blank">🎫 Réserver →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2: Aquatique + Catamaran -->
+  <div class="day-card" data-delay="100">
+    <div class="day-header" style="position:relative;">
+      <img class="day-img" src="https://images.unsplash.com/photo-1582553078747-5d64bcd062cb?w=900&auto=format&fit=crop" alt="Parc aquatique" onerror="this.src='https://images.unsplash.com/photo-1530870110042-98b2cb110834?w=900'"/>
+      <div class="day-img-overlay"></div>
+      <div class="day-emoji-tag">💦</div>
+      <div class="day-header-text">
+        <div class="day-date">📆 Mercredi 30 Juillet</div>
+        <div class="day-title">Journée Sensations !</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity-row">
+        <div class="activity-icon">🎢</div>
+        <div class="activity-info">
+          <div class="activity-name">Parc Aquatique – Torremolinos</div>
+          <div class="activity-desc">Toboggans géants, rivières paresseuses, piscines à vagues… Une journée entière de glisse et d'adrénaline sous le soleil andalou !</div>
+          <div class="activity-footer">
+            <span class="price-tag">💰 35,50 € / pers.</span>
+          </div>
+        </div>
+      </div>
+      <div class="activity-row">
+        <div class="activity-icon">⛵</div>
+        <div class="activity-info">
+          <div class="activity-name">Catamaran – Coucher de Soleil 🥂</div>
+          <div class="activity-desc">Fin de journée en beauté sur les eaux de Méditerranée. Verre de cava inclus, vues panoramiques sur la côte et le soleil qui plonge dans la mer. La classe absolue.</div>
+          <div class="activity-footer">
+            <span class="price-tag">💰 14 € / pers.</span>
+            <a class="btn-book" href="https://www.getyourguide.com/malaga-l402/malaga-voyage-en-catamaran-au-coucher-du-soleil-avec-un-verre-de-cava-t381394/" target="_blank">🎫 Réserver →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3: Karting -->
+  <div class="day-card" data-delay="150">
+    <div class="day-header" style="position:relative;">
+      <img class="day-img" src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=900&auto=format&fit=crop" alt="Karting" onerror="this.src='https://images.unsplash.com/photo-1524594081293-190a2fe0baae?w=900'"/>
+      <div class="day-img-overlay"></div>
+      <div class="day-emoji-tag">🏁</div>
+      <div class="day-header-text">
+        <div class="day-date">📆 Jeudi 31 Juillet</div>
+        <div class="day-title">GP Karting 270cc 🔥</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity-row">
+        <div class="activity-icon">🏎️</div>
+        <div class="activity-info">
+          <div class="activity-name">KartFun Málaga – Choisissez votre formule</div>
+          <div class="activity-desc">Des karts de 270cc pour une expérience ultra-réaliste. Qualification, course, podium… Qui sera le champion du groupe ?</div>
+          <div class="karting-options">
+            <div class="kart-option">
+              <div class="kart-option-title">🏎️ Mini GP</div>
+              <div class="kart-detail">
+                • 5 min tours de chauffe<br>
+                • 5 min qualifications<br>
+                • 15 tours de course
+              </div>
+              <div style="margin-top:10px;">
+                <span class="price-tag">45 € / pers.</span>
+              </div>
+            </div>
+            <div class="kart-option recommended">
+              <div class="recommended-badge">⭐ Recommandé</div>
+              <div class="kart-option-title">🏆 Grand Prix</div>
+              <div class="kart-detail">
+                • 5 min tours de chauffe<br>
+                • 5 min qualifications<br>
+                • 15 tours pré-finale<br>
+                • 15 tours finale
+                <strong>(30 tours total !)</strong>
+              </div>
+              <div style="margin-top:10px;">
+                <span class="price-tag">60 € / pers.</span>
+              </div>
+            </div>
+          </div>
+          <div class="activity-footer" style="margin-top:16px;">
+            <a class="btn-book" href="https://kartfun.es/en/tarifas" target="_blank">🎫 Voir les tarifs →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4: Banane -->
+  <div class="day-card" data-delay="200">
+    <div class="day-header" style="position:relative;">
+      <img class="day-img" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&auto=format&fit=crop" alt="Mer Malaga" onerror="this.src='https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?w=900'"/>
+      <div class="day-img-overlay"></div>
+      <div class="day-emoji-tag">🍌</div>
+      <div class="day-header-text">
+        <div class="day-date">📆 Vendredi 1er Août</div>
+        <div class="day-title">Banane Tractée 🌊</div>
+      </div>
+    </div>
+    <div class="day-body">
+      <div class="activity-row">
+        <div class="activity-icon">🍌</div>
+        <div class="activity-info">
+          <div class="activity-name">Bateau Banane – Playa del Palo</div>
+          <div class="activity-desc">On s'accroche, on crie, on tombe ! La banane tractée sur les eaux de Málaga, c'est le fun garanti. Tout le monde à la mer ! 🌊😂</div>
+          <div class="activity-footer">
+            <span class="price-tag">💰 20 € / pers.</span>
+            <a class="btn-book" href="https://www.getyourguide.com/malaga-l402/bateau-banane-dans-la-capitale-de-malaga-playa-del-palo-t871616/" target="_blank">🎫 Réserver →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- SUMMARY -->
+<div class="summary-section">
+  <div class="summary-inner">
+    <h2 class="summary-title">Le Récap' 💰</h2>
+    <p class="summary-sub">Budget par personne, toutes activités incluses</p>
+
+    <div class="summary-grid">
+      <div class="summary-item">
+        <div class="summary-emoji">🌄</div>
+        <div class="summary-name">Ronda & Setenil</div>
+        <div class="summary-price">24 €</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-emoji">💦</div>
+        <div class="summary-name">Parc Aquatique</div>
+        <div class="summary-price">35,50 €</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-emoji">⛵</div>
+        <div class="summary-name">Catamaran</div>
+        <div class="summary-price">14 €</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-emoji">🏎️</div>
+        <div class="summary-name">Mini GP</div>
+        <div class="summary-price">45 €</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-emoji">🏆</div>
+        <div class="summary-name">Grand Prix</div>
+        <div class="summary-price">60 €</div>
+      </div>
+      <div class="summary-item">
+        <div class="summary-emoji">🍌</div>
+        <div class="summary-name">Banane Tractée</div>
+        <div class="summary-price">20 €</div>
+      </div>
+    </div>
+
+    <div class="summary-total-cards">
+      <div class="total-card">
+        <div class="total-card-label">🏎️ Option Mini GP</div>
+        <div class="total-card-price">138,50€</div>
+        <div class="total-card-sub">par personne</div>
+      </div>
+      <div class="total-card">
+        <div class="total-card-label">🏆 Option Grand Prix</div>
+        <div class="total-card-price">153,50€</div>
+        <div class="total-card-sub">par personne</div>
+      </div>
+    </div>
+
+    <p style="color:rgba(255,255,255,0.5); font-size:14px; margin-top:24px;">
+      🍹 Hors hébergement, repas et dépenses personnelles
+    </p>
+  </div>
+</div>
+
+<footer>
+  🌴 Málaga 2025 · 28 juillet – 2 août · On valide ?! 💯🔥
+</footer>
+
+<script>
+  // Floating emojis in hero
+  const emojis = ['🌴','⛅','🌊','🏖️','☀️','🍹','🌺','⛵','🎢','🏁','💦','🌄'];
+  const container = document.getElementById('floaters');
+  for (let i = 0; i < 20; i++) {
+    const el = document.createElement('div');
+    el.className = 'floater';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + '%';
+    el.style.animationDuration = (8 + Math.random() * 12) + 's';
+    el.style.animationDelay = -(Math.random() * 20) + 's';
+    el.style.fontSize = (24 + Math.random() * 24) + 'px';
+    container.appendChild(el);
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = parseInt(entry.target.dataset.delay || 0);
+        setTimeout(() => entry.target.classList.add('visible'), delay);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.day-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
